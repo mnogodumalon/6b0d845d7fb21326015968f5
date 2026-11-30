@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "standort-melden",
+      "component": "designed/StandortMelden",
+      "title": "Standort melden",
+      "endpoints": [
+        {
+          "entity": "zwecke",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "beschreibung"
+          ]
+        },
+        {
+          "entity": "standorte",
+          "op": "create",
+          "fields": [
+            "zweck",
+            "position",
+            "titel",
+            "strasse",
+            "hausnummer",
+            "postleitzahl",
+            "ort",
+            "beschreibung",
+            "melder_vorname",
+            "melder_nachname",
+            "melder_email"
+          ]
+        }
+      ]
+    }
+  ]
+}
