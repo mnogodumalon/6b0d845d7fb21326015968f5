@@ -1,0 +1,20 @@
+{
+  "ZweckeDialog.tsx": {
+    "bezeichnung": "z. B. Verkehrszählung",
+    "beschreibung": "Worum geht es bei diesem Zweck?",
+    "notizen": "Interne Hinweise"
+  },
+  "StandorteDialog.tsx": {
+    "zweck": "Welcher Zweck?",
+    "titel": "z. B. Kletterhalle Mitte",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 12a",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "beschreibung": "Was ist das für ein Standort?",
+    "notizen": "Weitere Hinweise",
+    "melder_vorname": "z. B. Anna",
+    "melder_nachname": "z. B. Müller",
+    "melder_email": "z. B. anna@beispiel.de"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Crowd-Atlas sammelt Informationen zu geografisch verteilten Objekten. Jeder kann ohne Login über ein öffentliches Formular einen Standort mit Position, Adresse, Beschreibung und seinen Kontaktdaten melden und dabei einen Zweck wählen, zum Beispiel barrierefreie Gastronomie, Straßenschäden, E-Auto-Ladestellen, Fotoplätze oder Aussichtspunkte. Das Team pflegt die Zwecke in einem eigenen Bereich und kann zu Zwecken und Standorten Notizen hinterlegen. Zu jedem Standort können mehrere Anhänge (Bilder, Links, Notizen) hinzugefügt werden. So entsteht nach und nach ein regionales Verzeichnis und ein geografischer Atlas.",
+    "outside_users": [
+      {
+        "who": "Melder",
+        "does": "melden Standorte mit Position, Zweck und Beschreibung über ein öffentliches Formular"
+      }
+    ],
+    "roles": [
+      "Team (Pflege von Zwecken und Standorten)",
+      "Melder (ohne Login)"
+    ],
+    "main_tasks": [
+      "Standort melden",
+      "Zwecke pflegen",
+      "Gemeldete Standorte prüfen und Notizen ergänzen",
+      "Anhänge zu einem Standort hinzufügen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Team",
+        "role": "datenverarbeitung",
+        "apps": [
+          "standorte",
+          "zwecke"
+        ]
+      },
+      {
+        "persona": "Administrator",
+        "role": "administrator",
+        "apps": [
+          "standorte",
+          "zwecke"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "standort-melden",
+      "label": {
+        "de": "Standort melden",
+        "en": "Report a location"
+      },
+      "description": "Das Team erfasst einen neuen Standort mit Zweck, Position, Adresse, Beschreibung und Melderdaten in einem Ablauf.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "standorte",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "zweck": "picked",
+            "position": "user",
+            "titel": "user",
+            "strasse": "user",
+            "hausnummer": "user",
+            "postleitzahl": "user",
+            "ort": "user",
+            "beschreibung": "user",
+            "notizen": "user",
+            "melder_vorname": "user",
+            "melder_nachname": "user",
+            "melder_email": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `standort-melden` — Standort melden\nDas Team erfasst einen neuen Standort mit Zweck, Position, Adresse, Beschreibung und Melderdaten in einem Ablauf.\n\n## Your hook — import it, never rebuild what it owns\n`import { useStandortMeldenFlow } from '@/lib/journey/flows/StandortMelden';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: zweck), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Zweck aus den vorhandenen Zwecken wählen\n2. Position auf der Karte und Titel des Standorts angeben\n3. Adresse (Straße, Hausnummer, Postleitzahl, Ort) und Beschreibung ergänzen\n4. Optional Notizen und Kontaktdaten des Melders eintragen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `standorte`:\n    - `zweck`: from the record the user picks in this flow\n    - `position`: the user enters it (bind it through the layer: form.field/…)\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `postleitzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `notizen`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `melder_email`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `zwecke` columns bezeichnung, beschreibung\n\n## Success page\n- shows: `standorte.titel`, `standorte.zweck`\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "standort-melden",
+      "purpose": "Besucher melden ohne Login einen Standort: Sie wählen einen Zweck aus der Liste der Zwecke, setzen die Position auf der Karte, geben Titel, Adresse, Beschreibung und optional ihre Kontaktdaten an.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "zwecke",
+          "columns": [
+            "bezeichnung",
+            "beschreibung"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "standorte",
+          "fields": {
+            "zweck": "picked",
+            "position": "user",
+            "titel": "user",
+            "strasse": "user",
+            "hausnummer": "user",
+            "postleitzahl": "user",
+            "ort": "user",
+            "beschreibung": "user",
+            "melder_vorname": "user",
+            "melder_nachname": "user",
+            "melder_email": "user"
+          },
+          "fixed": {}
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "standorte",
+        "fields": [
+          {
+            "key": "position",
+            "required": true
+          },
+          {
+            "key": "titel",
+            "required": true
+          },
+          {
+            "key": "strasse",
+            "required": false
+          },
+          {
+            "key": "hausnummer",
+            "required": false
+          },
+          {
+            "key": "postleitzahl",
+            "required": false
+          },
+          {
+            "key": "ort",
+            "required": false
+          },
+          {
+            "key": "beschreibung",
+            "required": false
+          },
+          {
+            "key": "melder_vorname",
+            "required": false
+          },
+          {
+            "key": "melder_nachname",
+            "required": false
+          },
+          {
+            "key": "melder_email",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "zweck",
+        "subject": {
+          "entity": "zwecke",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "bezeichnung",
+          "body": [
+            "beschreibung"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "zwecke": []
+        }
+      },
+      "brief": "# Public page `standort-melden`\nBesucher melden ohne Login einen Standort: Sie wählen einen Zweck aus der Liste der Zwecke, setzen die Position auf der Karte, geben Titel, Adresse, Beschreibung und optional ihre Kontaktdaten an.\n\n## Lists (declare exactly these in the surface)\n- `zwecke`: columns `bezeichnung`, `beschreibung`\n\n## Creates (declare exactly these in the surface)\n- `standorte`: visitor fields `zweck`, `position`, `titel`, `strasse`, `hausnummer`, `postleitzahl`, `ort`, `beschreibung`, `melder_vorname`, `melder_nachname`, `melder_email`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Die Zwecke sollen in einem Bereich gepflegt werden können",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Notizen hinterlegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Verzeichnis der Standorte durchsuchen und filtern",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Standorte je Zweck zählen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "standorte": {
+      "zweck": "intent:standort-melden",
+      "position": "intent:standort-melden",
+      "titel": "intent:standort-melden",
+      "strasse": "intent:standort-melden",
+      "hausnummer": "intent:standort-melden",
+      "postleitzahl": "intent:standort-melden",
+      "ort": "intent:standort-melden",
+      "beschreibung": "intent:standort-melden",
+      "notizen": "intent:standort-melden",
+      "melder_vorname": "intent:standort-melden",
+      "melder_nachname": "intent:standort-melden",
+      "melder_email": "intent:standort-melden"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Zuletzt gemeldete Standorte",
+      "Anzahl Standorte je Zweck",
+      "Karte beziehungsweise Liste aller Standorte",
+      "Zwecke pflegen"
+    ],
+    "hints": [
+      "Mehrere Anhänge pro Standort fügt das Team auf der Detailseite des Standorts hinzu",
+      "Das öffentliche Formular legt nur neue Standorte an"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

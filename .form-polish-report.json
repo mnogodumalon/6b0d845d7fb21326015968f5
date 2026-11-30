@@ -1,0 +1,16 @@
+{
+  "entities": {
+    "Zwecke": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten mit nur Text-Feldern, daher keine Formeln, Standardwerte oder Zahlenregeln."
+    },
+    "Standorte": {
+      "placeholders_set": 11,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln oder Standardwerte."
+    }
+  }
+}

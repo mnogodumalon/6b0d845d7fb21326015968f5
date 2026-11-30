@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Alle Standorte": "All locations",
+      "Bearbeiten": "Edit",
+      "Mit Zweck": "With purpose",
+      "Neu (7 Tage)": "New (7 days)",
+      "Neuer Zweck": "New purpose",
+      "Noch keine Standorte — melde den ersten oder teile das Formular.": "No locations yet — report the first one or share the form.",
+      "Noch keine Zwecke — lege z. B. „E-Auto-Ladestellen“ an.": "No purposes yet — create e.g. \"EV charging stations\".",
+      "Noch nichts gemeldet — teile das öffentliche Formular.": "Nothing reported yet — share the public form.",
+      "Ohne Bezeichnung": "No name",
+      "Ohne Position": "No position",
+      "Ohne Titel": "Untitled",
+      "Ohne Zweck": "Without purpose",
+      "Prüfen": "Review",
+      "Standort erfassen": "Record location",
+      "Standort melden": "Report location",
+      "Standorte je Zweck": "Locations by purpose",
+      "Zuletzt gemeldet": "Last reported",
+      "Zuletzt gemeldet: {0} — in dieser Woche kam nichts Neues dazu.": "Last reported: {0} — nothing new this week.",
+      "Zuletzt gemeldet: {0} — {1} in den letzten 7 Tagen.": "Last reported: {0} — {1} in the last 7 days.",
+      "Zweck": "Purpose",
+      "Zwecke pflegen": "Manage purposes"
+    }
+  },
+  "v": 1
+}
